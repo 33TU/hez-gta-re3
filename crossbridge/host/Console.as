@@ -87,6 +87,7 @@ package com.adobe.flascc
 					{
 						if (pack || loader || mounted)
 							return;
+						followWindow();
 						capture = evt.arguments.indexOf("capture") >= 0;
 						for each (var a:String in evt.arguments)
 							if (a.indexOf("pack=") == 0)
@@ -448,10 +449,7 @@ package com.adobe.flascc
 
 			if (params.fitWindow == "1")
 			{
-				stage.scaleMode = StageScaleMode.NO_SCALE;
-				stage.align = StageAlign.TOP_LEFT;
-				stage.addEventListener(Event.RESIZE, fitWindow);
-				fitWindow();
+				followWindow();
 			}
 			else if (params.resolution)
 			{
@@ -459,6 +457,14 @@ package com.adobe.flascc
 				if (size)
 					setDisplay(int(size[1]), int(size[2]), int(stage.frameRate));
 			}
+		}
+
+		private function followWindow():void
+		{
+			stage.scaleMode = StageScaleMode.NO_SCALE;
+			stage.align = StageAlign.TOP_LEFT;
+			stage.addEventListener(Event.RESIZE, fitWindow);
+			fitWindow();
 		}
 
 		private function fitWindow(e:Event = null):void
@@ -488,6 +494,7 @@ package com.adobe.flascc
 				eventArgs[0] = w;
 				eventArgs[1] = h;
 				callGame(resizeFn, eventArgs);
+				trace("Game resized", w + "x" + h);
 			}
 		}
 
