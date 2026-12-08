@@ -82,7 +82,7 @@ npx @swf2es/desktop --flashvars="resolution=1920x1080&fps=60" revc-game.swf
 The build copies `app.xml` beside the SWF in `crossbridge/out/`. Run either command from that directory.
 
 ```sh
-adl app.xml . -- "pack=$PWD/game.bin"
+adl -nodebug app.xml . -- "pack=$PWD/game.bin"
 npx -- @swf2es/desktop app.xml . -- "pack=$PWD/game.bin"
 ```
 
