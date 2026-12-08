@@ -2,7 +2,7 @@
 
 ## Browser port
 
-Build GTA Vice City for swf2es with ahead-of-time or in-browser compilation. The same CrossBridge SWF runs in swf2es Desktop and Adobe AIR. [Build and play the port](crossbridge/README.md)
+Build GTA Vice City for [swf2es](https://github.com/swf2es/swf2es) with ahead-of-time or in-browser compilation. The same CrossBridge SWF runs in swf2es Desktop and Adobe AIR. [Build and play the port](crossbridge/README.md)
 
 Bring your own installation of classic GTA Vice City for PC. The setup guide shows how to pack its models, missions, sound effects and radio for the player. [Prepare the game assets](crossbridge/README.md#prepare-your-local-game-data)
 
