@@ -1,4 +1,4 @@
-# GTA Vice City on swf2es
+# GTA Vice City on [swf2es](https://github.com/swf2es/swf2es)
 
 This port builds reVC into a CrossBridge SWF. The browser plays the original opening mission using the data from your own installation of classic GTA Vice City for PC. Stage3D renders the city, vehicles and HUD. The SWF mixes the original sound effects and streams radio and dialogue. Reloading starts a new game.
 
