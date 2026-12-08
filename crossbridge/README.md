@@ -77,7 +77,14 @@ npx @swf2es/desktop --flashvars="resolution=1920x1080&fps=60" re3-game.swf
 
 ### Adobe AIR
 
-For Adobe AIR, run `adl app.xml . -- "pack=$PWD/game.bin"` from the output directory, using a native filesystem path for the AIR SDK. Clicking captures in fullscreen in both standalone players.
+The build copies `app.xml` beside the SWF in `crossbridge/out/`. Run either command from that directory.
+
+```sh
+adl app.xml . -- "pack=$PWD/game.bin"
+npx -- @swf2es/desktop app.xml . -- "pack=$PWD/game.bin"
+```
+
+The descriptor opens a resizable 1280 × 720 window. The game adjusts its Stage3D back buffer and camera to the window as you resize it. Clicking captures the mouse in fullscreen. Pass the pack path in the format used by the runtime. For example, Windows ADL under Wine can open `Z:\home\user\games\game.bin`.
 
 ## Browser check
 

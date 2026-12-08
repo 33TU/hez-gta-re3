@@ -1,9 +1,21 @@
 <application xmlns="http://ns.adobe.com/air/application/51.3">
-  <id>re3.crossbridge.game</id><versionNumber>1.0.0</versionNumber><filename>Re3Game</filename>
-  <initialWindow><content>re3-game.swf</content><title>GTA III</title>
-    <width>640</width><height>480</height><resizable>false</resizable>
-    <renderMode>direct</renderMode><depthAndStencil>true</depthAndStencil><visible>true</visible>
+  <id>re3.crossbridge.game</id>
+  <versionNumber>1.0.0</versionNumber>
+  <filename>Re3Game</filename>
+
+  <initialWindow>
+    <content>re3-game.swf</content>
+    <title>GTA III</title>
+    <width>1280</width>
+    <height>720</height>
+    <resizable>true</resizable>
+    <renderMode>direct</renderMode>
+    <depthAndStencil>true</depthAndStencil>
+    <visible>true</visible>
   </initialWindow>
+
   <supportedProfiles>extendedDesktop</supportedProfiles>
-  <diagnostics><traceToConsole>true</traceToConsole></diagnostics>
+  <diagnostics>
+    <traceToConsole>true</traceToConsole>
+  </diagnostics>
 </application>
