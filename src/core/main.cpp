@@ -1537,6 +1537,10 @@ Render2dStuffAfterFade(void)
 #endif
 
 	CHud::DrawAfterFade();
+#ifdef __AVM2__
+	extern void DrawGameFPS();
+	DrawGameFPS();
+#endif
 	CFont::DrawFonts();
 	POP_RENDERGROUP();
 }
