@@ -74,6 +74,7 @@ package com.adobe.flascc
 			status.backgroundColor = 0x181818;
 			addChild(status);
 			status.text = "Loading GTA III from the local installation…";
+			configureDisplay(root.loaderInfo.parameters);
 			CModule.vfs.console = this;
 			CModule.startAsync(this);
 			try
@@ -436,9 +437,35 @@ package com.adobe.flascc
 			slot.requestContext3D("auto", "baseline");
 		}
 
+		private function configureDisplay(params:Object):void
+		{
+			var fps:Number = Number(params.fps);
+			if (fps >= 1 && fps <= 1000 && fps == int(fps))
+				stage.frameRate = fps;
+
+			if (params.fitWindow == "1")
+			{
+				stage.scaleMode = StageScaleMode.NO_SCALE;
+				stage.align = StageAlign.TOP_LEFT;
+				stage.addEventListener(Event.RESIZE, fitWindow);
+				fitWindow();
+			}
+			else if (params.resolution)
+			{
+				var size:Array = /^([0-9]{1,4})x([0-9]{1,4})$/i.exec(params.resolution);
+				if (size)
+					setDisplay(int(size[1]), int(size[2]), int(stage.frameRate));
+			}
+		}
+
+		private function fitWindow(e:Event = null):void
+		{
+			setDisplay(stage.stageWidth, stage.stageHeight, int(stage.frameRate));
+		}
+
 		private function setDisplay(w:int, h:int, fps:int):void
 		{
-			if (stopped || w < 32 || h < 32 || w > 2048 || h > 2048 || fps < 1 || fps > 1000)
+			if (stopped || w < 32 || h < 32 || w > 4096 || h > 4096 || fps < 1 || fps > 1000)
 				return;
 			stage.scaleMode = StageScaleMode.NO_SCALE;
 			stage.align = StageAlign.TOP_LEFT;
@@ -696,6 +723,7 @@ package com.adobe.flascc
 				return;
 			ctx = stage.stage3Ds[0].context3D;
 			ctx.configureBackBuffer(renderWidth, renderHeight, 0, true);
+			trace("Game display", renderWidth + "x" + renderHeight, stage.frameRate + " fps");
 			ctx.setCulling("none");
 			shader = ctx.createProgram();
 			shader.upload(agal(false, [0x18, 0x030f0000, 0xe4000000, 0, 0xe4000000, 1,
