@@ -64,6 +64,8 @@ Click inside the game to focus it, capture the mouse and enable sound. Esc relea
 
 **Resolution** changes the Stage3D back buffer and the game camera while playing. Choose 640 × 480 or 1280 × 960 for 4:3, or 1280 × 720 or 1920 × 1080 for widescreen. **Frame rate** sets a render target up to 256 FPS. **Display refresh** measures the browser’s animation-frame cadence. The simulation runs at 30 Hz. Both browser players remember these choices on the same origin and default to 640 × 480 at 30 FPS.
 
+The top-right HUD counter shows measured render FPS. Press F2 to hide or show it.
+
 **Show stats** below the game toggles the swf2es performance meter. It shows FPS, frame time, Stage3D draw counts and memory. While playing or in fullscreen, Ctrl+Shift+F shows the meter, cycles its corner, then hides it.
 
 ### swf2es Desktop

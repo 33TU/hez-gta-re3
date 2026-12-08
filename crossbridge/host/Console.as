@@ -42,6 +42,8 @@ package com.adobe.flascc
 		private var air:Object, capture:Boolean, pack:ByteArray, loader:URLLoader, total:uint, done:uint;
 		private var dirs:Object = {"/": true}, started:Boolean, mounted:Boolean, frame:int, controlFrames:int, drivingFrames:int;
 		private var status:TextField = new TextField(), pressed:Object = {};
+		private const fpsLabel:TextField = new TextField();
+		private var sampleTime:uint, sampleFrame:int;
 		private var gpu:Object = {}; // Texture by raster ID
 		private const textureData:Object = {}; // TextureData by raster ID
 		private const geometry:Object = {}; // MeshData by geometry ID
@@ -76,6 +78,13 @@ package com.adobe.flascc
 			status.background = true;
 			status.backgroundColor = 0x181818;
 			addChild(status);
+			fpsLabel.defaultTextFormat = new TextFormat("_sans", 14, 0xffffff, true);
+			fpsLabel.autoSize = TextFieldAutoSize.RIGHT;
+			fpsLabel.x = renderWidth - fpsLabel.width - 6;
+			fpsLabel.y = 2;
+			fpsLabel.selectable = fpsLabel.mouseEnabled = false;
+			fpsLabel.backgroundColor = 0x181818;
+			fpsLabel.background = true;
 			status.text = "Loading GTA Vice City from the local installation…";
 			configureDisplay(root.loaderInfo.parameters);
 			CModule.vfs.console = this;
@@ -144,6 +153,8 @@ package com.adobe.flascc
 			stopped = true;
 			removeEventListener(Event.ENTER_FRAME, draw);
 			started = false;
+			if (fpsLabel.parent)
+				removeChild(fpsLabel);
 			chunkLoads.length = 0;
 			if (outputChannel)
 				outputChannel.stop();
@@ -485,6 +496,7 @@ package com.adobe.flascc
 			renderHeight = h;
 			screen[0] = 2 / w;
 			screen[5] = -2 / h;
+			fpsLabel.x = w - fpsLabel.width - 6;
 			status.y = h - 50;
 			status.width = w - 24;
 			if (ctx)
@@ -681,6 +693,12 @@ package com.adobe.flascc
 			pressed[code] = down;
 			if (started)
 			{
+				if (code == 113) // F2
+				{
+					if (down)
+						fpsLabel.visible = !fpsLabel.visible;
+					return;
+				}
 				eventArgs[0] = code;
 				eventArgs[1] = int(down);
 				callGame(keyFn, eventArgs);
@@ -805,6 +823,7 @@ package com.adobe.flascc
 					if (!booted)
 						throw Error("Game startup failed");
 					started = true;
+					sampleTime = getTimer();
 					status.visible = false;
 				}
 				ctx.clear(.3, .45, .58, 1, 1);
@@ -823,6 +842,17 @@ package com.adobe.flascc
 					return;
 				}
 				frame++;
+				var now:uint = getTimer();
+				var elapsed:uint = now - sampleTime;
+				if (elapsed >= 500)
+				{
+					fpsLabel.text = Math.round((frame - sampleFrame) * 1000 / elapsed) + " FPS";
+					fpsLabel.x = renderWidth - fpsLabel.width - 6;
+					if (!fpsLabel.parent)
+						addChild(fpsLabel);
+					sampleFrame = frame;
+					sampleTime = now;
+				}
 				if (capture)
 				{
 					if ((flags & FRAME_IN_CUTSCENE) && frame % 15 == 0)
@@ -1131,6 +1161,8 @@ package com.adobe.flascc
 		{
 			var bmp:BitmapData = new BitmapData(renderWidth, renderHeight, false, 0);
 			ctx.drawToBitmapData(bmp);
+			if (fpsLabel.parent && fpsLabel.visible)
+				bmp.draw(fpsLabel, fpsLabel.transform.matrix);
 			captureBytes.length = 0;
 			bmp.encode(bmp.rect, new PNGEncoderOptions(), captureBytes);
 			var file:Class = getDefinitionByName("flash.filesystem.File") as Class;
