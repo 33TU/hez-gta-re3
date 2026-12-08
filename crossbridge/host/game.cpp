@@ -2,6 +2,8 @@
 #include "crossplatform.h"
 #include "platform.h"
 #include "Game.h"
+#include "Font.h"
+#include "Text.h"
 #include "Frontend.h"
 #include "DMAudio.h"
 #include "Timer.h"
@@ -196,11 +198,52 @@ tick(int diagnostic, int dx, int dy)
 	       (closest < 36.0f ? FRAME_VEHICLE_NEARBY : 0);
 }
 
+static bool showFPS = true;
+
+void
+DrawGameFPS()
+{
+	static wchar label[24];
+	static uint32 lastSample = RsTimer();
+	static uint32 frames;
+	uint32 now = RsTimer();
+	uint32 elapsed = now - lastSample;
+	frames++;
+	if(elapsed >= 500) {
+		char text[24];
+		snprintf(text, sizeof(text), "%.0f FPS", frames * 1000.0 / elapsed);
+		AsciiToUnicode(text, label);
+		lastSample = now;
+		frames = 0;
+	}
+	if(!showFPS || !label[0])
+		return;
+
+	CFontDetails previous = CFont::Details;
+	CFont::SetFontStyle(FONT_BANK);
+	CFont::SetScale(SCREEN_SCALE_X(0.35f), SCREEN_SCALE_Y(0.65f));
+	CFont::SetAlphaFade(255.0f);
+	CFont::SetSlant(0.0f);
+	CFont::SetBackgroundOff();
+	CFont::SetPropOn();
+	CFont::SetRightJustifyOn();
+	CFont::SetRightJustifyWrap(0.0f);
+	CFont::SetColor(CRGBA(255, 255, 255, 255));
+	CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+	CFont::SetDropShadowPosition(1);
+	CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(6.0f), SCREEN_SCALE_Y(2.0f), label);
+	CFont::Details = previous;
+}
+
 static int
 key(int code, int down)
 {
 	RsKeyCodes k;
 	switch(code) {
+	case 113: // F2
+		if(down)
+			showFPS = !showFPS;
+		return 0;
 	case 8: k = rsBACKSP; break;
 	case 9: k = rsTAB; break;
 	case 13: k = rsENTER; break;
