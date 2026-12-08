@@ -66,7 +66,20 @@ Click inside the game to focus it, capture the mouse and enable sound. Esc relea
 
 **Show stats** below the game toggles the swf2es performance meter. It shows FPS, frame time, Stage3D draw counts and memory. While playing or in fullscreen, Ctrl+Shift+F shows the meter, cycles its corner, then hides it.
 
-For swf2es Desktop, open `crossbridge/out/revc-game.swf` with `game.bin` and `audio/` beside it. For Adobe AIR, run `adl app.xml . -- "pack=$PWD/game.bin"` from the output directory, using a native filesystem path for the AIR SDK. Clicking captures in fullscreen in both standalone players.
+### swf2es Desktop
+
+Place the built SWF beside local copies of `game.bin` and `audio/`. Run either command from that directory.
+
+```sh
+npx @swf2es/desktop --flashvars="fitWindow=1&fps=120" revc-game.swf
+npx @swf2es/desktop --flashvars="resolution=1920x1080&fps=60" revc-game.swf
+```
+
+`fitWindow=1` follows the window as you resize it or toggle fullscreen with F11. It takes precedence over `resolution`. A fixed `resolution=WIDTHxHEIGHT` sets the game’s render size in pixels. Each dimension can be 32–4096. Enlarge the window to see the whole frame. The optional `fps` sets a target of 1–1000 whole frames per second. The defaults are 640 × 480 and 30 FPS. Invalid values keep the corresponding default.
+
+### Adobe AIR
+
+For Adobe AIR, run `adl app.xml . -- "pack=$PWD/game.bin"` from the output directory, using a native filesystem path for the AIR SDK. Clicking captures in fullscreen in both standalone players.
 
 ## Browser check
 
